@@ -9,8 +9,17 @@
 // saltan todas las reglas y este repo es público.
 // ============================================================
 
-export const SUPABASE_URL = "https://ofsxybmioxyezjnzvvwj.supabase.co";
-export const SUPABASE_CLAVE_PUBLICA = "sb_publishable_2nrl2cwnzr1JNRAXgZ0Uzg_EXFKtlff";
+// Dos bases: en tu computadora (127.0.0.1 / localhost) se usa SIEMPRE la de
+// PRUEBAS, con datos falsos; publicada en programasgt.art, la REAL. Así un
+// experimento nunca toca la tienda de verdad.
+const EN_LOCAL = ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
+
+const PRODUCCION = { url: "https://ofsxybmioxyezjnzvvwj.supabase.co", clave: "sb_publishable_2nrl2cwnzr1JNRAXgZ0Uzg_EXFKtlff" };
+const PRUEBAS = { url: "https://ylndlnczkcjcctrowyti.supabase.co", clave: "sb_publishable_owMYZF9wdEr2rxwwJcX8Vw_BX6Xhne2" };
+
+export const AMBIENTE = EN_LOCAL ? "pruebas" : "produccion";
+export const SUPABASE_URL = (EN_LOCAL ? PRUEBAS : PRODUCCION).url;
+export const SUPABASE_CLAVE_PUBLICA = (EN_LOCAL ? PRUEBAS : PRODUCCION).clave;
 
 // Soporte de ProgramasGT (botones de "Ayuda por WhatsApp")
 export const WHATSAPP_SOPORTE = "50242249306";

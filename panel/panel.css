@@ -833,3 +833,10 @@ dialog::backdrop{background:rgb(20 20 22 / .45);backdrop-filter:blur(3px)}
 .mfa-manual code{display:block;margin-top:4px;padding:6px 8px;border-radius:6px;background:#f0eee9;color:var(--texto);
   font-size:.8rem;letter-spacing:.06em;overflow-wrap:anywhere;user-select:all}
 .mfa-codigo{font-size:1.4rem;letter-spacing:.4em;text-align:center;font-variant-numeric:tabular-nums}
+
+/* Etiqueta "AMBIENTE DE PRUEBAS" (solo en tu computadora) */
+html[data-ambiente="pruebas"] body::before{
+  content:"AMBIENTE DE PRUEBAS · datos falsos";position:fixed;top:0;left:50%;transform:translateX(-50%);
+  z-index:2147483647;padding:3px 12px;border-radius:0 0 8px 8px;background:#c47a12;color:#fff;
+  font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.04em;pointer-events:none;
+}

@@ -17,10 +17,20 @@ const CONFIG = {
 
   // Base de datos (Supabase). La clave es PÚBLICA por diseño: solo deja
   // leer lo visible y usar las funciones públicas (crear y confirmar pedidos).
-  api: "https://ofsxybmioxyezjnzvvwj.supabase.co/rest/v1/",
-  apiClave: "sb_publishable_2nrl2cwnzr1JNRAXgZ0Uzg_EXFKtlff",
+  // En tu computadora (127.0.0.1 / localhost) se usa la base de PRUEBAS;
+  // publicada, la REAL. Así un experimento nunca toca la tienda de verdad.
+  api: ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname)
+    ? "https://ylndlnczkcjcctrowyti.supabase.co/rest/v1/"
+    : "https://ofsxybmioxyezjnzvvwj.supabase.co/rest/v1/",
+  apiClave: ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname)
+    ? "sb_publishable_owMYZF9wdEr2rxwwJcX8Vw_BX6Xhne2"
+    : "sb_publishable_2nrl2cwnzr1JNRAXgZ0Uzg_EXFKtlff",
   tienda: "jasuel",
 };
+
+if (["127.0.0.1", "localhost", "[::1]"].includes(location.hostname)) {
+  document.documentElement.dataset.ambiente = "pruebas";
+}
 
 /* Cuando la base frena por muchos intentos seguidos (respuesta 429),
    manda los segundos de espera: esto los dice en palabras. */

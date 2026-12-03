@@ -1452,3 +1452,10 @@ a.nav-pedido{color:var(--crema);text-decoration:none}
 
 /* Campo obligatorio: rojo suave que combina con el azul y el dorado */
 .campo label .req{color:#f0a39a;font-weight:500;opacity:1;margin-left:2px}
+
+/* Etiqueta "AMBIENTE DE PRUEBAS" (solo en tu computadora) */
+html[data-ambiente="pruebas"] body::before{
+  content:"AMBIENTE DE PRUEBAS · datos falsos";position:fixed;top:0;left:50%;transform:translateX(-50%);
+  z-index:2147483647;padding:3px 12px;border-radius:0 0 8px 8px;background:#c47a12;color:#fff;
+  font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.04em;pointer-events:none;
+}

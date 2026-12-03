@@ -13,7 +13,7 @@
 
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/+esm";
 import {
-  SUPABASE_URL, SUPABASE_CLAVE_PUBLICA, WHATSAPP_SOPORTE, FOTO_LADO_MAX, FOTO_CALIDAD,
+  SUPABASE_URL, SUPABASE_CLAVE_PUBLICA, WHATSAPP_SOPORTE, FOTO_LADO_MAX, FOTO_CALIDAD, AMBIENTE,
 } from "./config.js";
 import { pintarInicio, rangoPeriodo, nombreMes, hoyGT } from "./inicio.js?v=2";
 import { construirHojas, descargarExcel } from "./excel.js?v=1";
@@ -34,6 +34,9 @@ try {
     .filter((k) => /^sb-.+-auth-token/.test(k))
     .forEach((k) => localStorage.removeItem(k));
 } catch { /* sin almacenamiento */ }
+
+// Etiqueta visible cuando se trabaja contra la base de pruebas
+if (AMBIENTE === "pruebas") document.documentElement.dataset.ambiente = "pruebas";
 
 const sb = createClient(SUPABASE_URL, SUPABASE_CLAVE_PUBLICA, {
   auth: { persistSession: true, autoRefreshToken: true, storage: window.sessionStorage },
