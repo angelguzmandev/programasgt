@@ -1,0 +1,50 @@
+# PROGRAMASGT · Pruebas automáticas
+# Corren en cada cambio que se sube, y todos los días a las 7:00 (Guatemala),
+# lo que además mantiene despierta la base de pruebas.
+# Usan SOLO la base de PRUEBAS. Si algo falla, GitHub te manda un correo.
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 13 * * *"   # 13:00 UTC = 7:00 en Guatemala
+  workflow_dispatch:       # botón "Run workflow" para correrlas a mano
+
+permissions:
+  contents: read
+
+jobs:
+  secretos:
+    name: Ninguna clave filtrada
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Buscar llaves y contraseñas en todo el historial
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  sitio:
+    name: Tienda y panel funcionan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Instalar el navegador de pruebas
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: Correr las pruebas
+        env:
+          PRUEBA_CLAVE: ${{ secrets.PRUEBA_CLAVE }}
+          PRUEBA_TOTP: ${{ secrets.PRUEBA_TOTP }}
+        run: python pruebas/pruebas_sitio.py
