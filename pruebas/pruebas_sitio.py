@@ -55,7 +55,9 @@ def revisar(condicion, texto):
 
 
 def codigo_totp(secreto):
-    clave = base64.b32decode(secreto.upper() + "=" * (-len(secreto) % 8))
+    # Tolera espacios, saltos de línea y guiones al copiar la clave
+    secreto = "".join(c for c in secreto.upper() if c.isalnum())
+    clave = base64.b32decode(secreto + "=" * (-len(secreto) % 8))
     h = hmac.new(clave, struct.pack(">Q", int(time.time() // 30)), hashlib.sha1).digest()
     o = h[-1] & 15
     return str((struct.unpack(">I", h[o:o + 4])[0] & 0x7FFFFFFF) % 1_000_000).zfill(6)
