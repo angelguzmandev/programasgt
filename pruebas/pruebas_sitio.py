@@ -38,10 +38,20 @@ BASE_REAL = "ofsxybmioxyezjnzvvwj"
 fallas = []
 
 
+EN_GITHUB = os.environ.get("GITHUB_ACTIONS") == "true"
+
+
+def avisar(texto):
+    """En GitHub, cada falla queda como anotación visible en la corrida."""
+    if EN_GITHUB:
+        print("::error title=Prueba fallida::" + " ".join(texto.split())[:900])
+
+
 def revisar(condicion, texto):
     print(("  OK     " if condicion else "  FALLA  ") + texto)
     if not condicion:
         fallas.append(texto)
+        avisar(texto)
 
 
 def codigo_totp(secreto):
@@ -154,4 +164,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as e:  # una excepción también queda anotada (sin secretos: no se imprimen)
+        avisar(f"{type(e).__name__}: {e}")
+        raise
