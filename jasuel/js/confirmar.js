@@ -51,7 +51,11 @@
       body: JSON.stringify(datos),
     });
     const cuerpo = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(cuerpo.message || "HTTP " + r.status);
+    if (!r.ok) {
+      // 429: se guardan los segundos de espera junto al código
+      if (cuerpo.message === "demasiadas_solicitudes") throw new Error("demasiadas_solicitudes:" + cuerpo.details);
+      throw new Error(cuerpo.message || "HTTP " + r.status);
+    }
     return cuerpo;
   }
 
@@ -68,7 +72,9 @@
     correo_invalido: "Revisa tu correo, o déjalo vacío.",
   };
   const traducir = (m) =>
-    /^sin_stock:/.test(m)
+    /^demasiadas_solicitudes:/.test(m)
+      ? textoEspera(m.split(":")[1])
+      : /^sin_stock:/.test(m)
       ? "Lo sentimos, " + m.slice(10) + " se agotó mientras tanto. Escríbenos y buscamos una opción para ti."
       : MENSAJES[m] || "No pudimos confirmar tu pedido. Inténtalo de nuevo o escríbenos por WhatsApp.";
 
@@ -147,7 +153,8 @@
       pintar(p);
     } catch (e) {
       const m = e.message || "";
-      error(MENSAJES[m] || "No pudimos cargar tu pedido. Revisa tu conexión o escríbenos por WhatsApp.");
+      error(/^demasiadas_solicitudes:/.test(m) ? traducir(m)
+        : MENSAJES[m] || "No pudimos cargar tu pedido. Revisa tu conexión o escríbenos por WhatsApp.");
     }
   }
 

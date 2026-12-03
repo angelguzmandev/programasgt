@@ -92,7 +92,9 @@
       if (!r.ok) {
         const m = datos.message || "";
         return mostrarError(
-          m === "demasiados_intentos"
+          m === "demasiadas_solicitudes"
+            ? textoEspera(datos.details)
+            : m === "demasiados_intentos"
             ? "Hiciste muchos intentos. Espera un rato o escríbenos por WhatsApp y te ayudamos."
             : m === "datos_invalidos"
               ? "Revisa tu número de pedido y tu número de teléfono."

@@ -320,7 +320,8 @@
   }
 
   // Traduce los errores de la base a algo que la clienta entienda
-  function errorDeLaBase(mensaje) {
+  function errorDeLaBase(mensaje, detalle) {
+    if (mensaje === "demasiadas_solicitudes") return textoEspera(detalle);
     if (/^agotado:/.test(mensaje)) {
       return "Lo sentimos, " + mensaje.slice(8) + " ya no está disponible en esa cantidad. Ajusta tu pedido.";
     }
@@ -357,7 +358,7 @@
       });
       const cuerpo = await r.json().catch(() => ({}));
       if (r.ok) return { ok: true, pedido: cuerpo };
-      return { ok: false, mensaje: errorDeLaBase(cuerpo.message || "") };
+      return { ok: false, mensaje: errorDeLaBase(cuerpo.message || "", cuerpo.details) };
     } catch (err) {
       console.warn("JASUEL: no se pudo registrar el pedido", err);
       return { ok: false, mensaje: null };

@@ -22,6 +22,14 @@ const CONFIG = {
   tienda: "jasuel",
 };
 
+/* Cuando la base frena por muchos intentos seguidos (respuesta 429),
+   manda los segundos de espera: esto los dice en palabras. */
+function textoEspera(segundos) {
+  const s = Math.max(1, parseInt(segundos, 10) || 60);
+  const cuanto = s < 90 ? s + " segundos" : Math.ceil(s / 60) + " minutos";
+  return "Hiciste muchos intentos seguidos. Inténtalo de nuevo en " + cuanto + ", o escríbenos por WhatsApp y te ayudamos.";
+}
+
 /* Las categorias salen solas de los productos, pero este orden manda. */
 const ORDEN_CATEGORIAS = ["Collares", "Pulseras", "Anillos", "Aretes", "Sets"];
 

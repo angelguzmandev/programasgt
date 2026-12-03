@@ -107,6 +107,11 @@ function rutaEnBucket(src) {
 
 function mensajeError(e) {
   const m = (e && (e.message || e.error_description)) || "";
+  // 429 del limitador de la base: dice cuánto esperar
+  if ((e && e.code === "limite_alcanzado") || m === "demasiadas_solicitudes") {
+    const s = Math.max(1, parseInt(e && e.details, 10) || 60);
+    return "Vas muy rápido. Espera " + (s < 90 ? s + " segundos" : Math.ceil(s / 60) + " minutos") + " y vuelve a intentar.";
+  }
   if (/JWT|token|session/i.test(m)) return "Tu sesión venció. Vuelve a entrar.";
   if (/row-level security|permission denied/i.test(m)) return "No tienes permiso para hacer este cambio.";
   if (/Failed to fetch|NetworkError|network/i.test(m)) return "No hay conexión. Revisa tu internet e inténtalo de nuevo.";
