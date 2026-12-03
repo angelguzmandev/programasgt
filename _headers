@@ -1,0 +1,47 @@
+# ============================================================
+# PROGRAMASGT · Cabeceras de seguridad (Cloudflare Pages)
+# ------------------------------------------------------------
+# Cloudflare Pages las agrega a cada respuesta. GitHub Pages
+# ignora este archivo. Cada página sigue teniendo además su
+# propia política (CSP) en una etiqueta <meta>; estas cabeceras
+# agregan lo que una <meta> no puede hacer.
+# ============================================================
+
+# Todo el sitio
+/*
+  # Siempre HTTPS: el navegador no vuelve a intentar por HTTP durante 1 año
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  # El navegador no "adivina" el tipo de un archivo
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  # Ninguna página usa cámara, micrófono, ubicación ni pagos del navegador
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  # Ninguna página se puede meter dentro de otro sitio (clickjacking)
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+
+# Panel y páginas con datos personales: ni siquiera dentro del propio sitio.
+# "! Nombre" quita la cabecera general antes de poner la estricta (si no,
+# Cloudflare las junta y el navegador recibiría dos valores).
+/panel/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Cache-Control: no-store
+
+/jasuel/confirmar/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Cache-Control: no-store
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+
+/jasuel/pedido/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Cache-Control: no-store
